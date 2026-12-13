@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Топ Игр 2026 | С Новым Годом! 🎅</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;600;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #0a0e27 0%, #1a1040 30%, #0d1b3e 60%, #0a0e27 100%);
+            color: #e8e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .snowflakes {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1000; overflow: hidden;
+        }
+        .snowflake {
+            position: absolute; top: -10px; color: #fff;
+            animation: fall linear infinite; opacity: 0.8;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10px) rotate(0deg) translateX(0px); opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(100vh) rotate(360deg) translateX(80px); opacity: 0.2; }
+        }
+
+        .garland {
+            position: fixed; top: 0; left: 0; width: 100%; height: 6px;
+            z-index: 999; display: flex; justify-content: space-around;
+        }
+        .garland-light {
+            width: 12px; height: 12px; border-radius: 50%;
+            animation: glow 1.5s ease-in-out infinite alternate;
+            box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+        }
+        .garland-light:nth-child(4n+1) { color: #ff4444; background: #ff4444; animation-delay: 0s; }
+        .garland-light:nth-child(4n+2) { color: #44ff44; background: #44ff44; animation-delay: 0.3s; }
+        .garland-light:nth-child(4n+3) { color: #ffdd44; background: #ffdd44; animation-delay: 0.6s; }
+        .garland-light:nth-child(4n)   { color: #4488ff; background: #4488ff; animation-delay: 0.9s; }
+        @keyframes glow {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .header { text-align: center; padding: 60px 20px 30px; position: relative; z-index: 10; }
+        .header h1 {
+            font-family: 'Marck Script', cursive; font-size: 3.5em;
+            background: linear-gradient(135deg, #ffd700, #ff6b6b, #ffd700, #ff6b6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; animation: shimmer 3s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+        @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .header .subtitle { font-size: 1.2em; color: #aab8d4; margin-bottom: 20px; }
+        .header .emoji-line { font-size: 2em; animation: bounce 2s ease-in-out infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .timer-section { text-align: center; padding: 30px 20px; position: relative; z-index: 10; }
+        .timer-title { font-size: 1.5em; color: #ffd700; margin-bottom: 20px; text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+        .timer-container { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .timer-box {
+            background: linear-gradient(145deg, rgba(255,215,0,0.15), rgba(255,100,100,0.1));
+            border: 2px solid rgba(255, 215, 0, 0.3); border-radius: 16px;
+            padding: 20px 25px; min-width: 110px; backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .timer-box:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2); }
+        .timer-number { font-size: 3em; font-weight: 800; color: #ffd700; line-height: 1; text-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+        .timer-label { font-size: 0.85em; color: #aab8d4; margin-top: 8px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .greeting-section { text-align: center; padding: 40px 20px; position: relative; z-index: 10; }
+        .greeting-card {
+            max-width: 800px; margin: 0 auto;
+            background: linear-gradient(145deg, rgba(255,50,50,0.12), rgba(0,128,0,0.08));
+            border: 2px solid rgba(255, 215, 0, 0.25); border-radius: 24px;
+            padding: 40px; position: relative; overflow: hidden;
+        }
+        .greeting-card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.05) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .greeting-card h2 { font-family: 'Marck Script', cursive; font-size: 2.8em; color: #ff6b6b; margin-bottom: 20px; position: relative; z-index: 1; }
+        .greeting-card p { font-size: 1.1em; line-height: 1.8; color: #d0d8e8; position: relative; z-index: 1; }
+        .greeting-card .greeting-emoji { font-size: 3em; display: block; margin: 15px 0; position: relative; z-index: 1; }
+
+        .games-section { max-width: 1000px; margin: 0 auto; padding: 40px 20px 80px; position: relative; z-index: 10; }
+        .games-section h2 { text-align: center; font-size: 2.5em; color: #ffd700; margin-bottom: 10px; text-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+        .games-section .section-sub { text-align: center; color: #8899bb; margin-bottom: 40px; font-size: 1em; }
+
+        .game-card {
+            background: linear-gradient(145deg, rgba(20, 25, 60, 0.9), rgba(15, 20, 50, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px;
+            padding: 30px; margin-bottom: 25px; display: flex; gap: 25px;
+            align-items: flex-start; transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .game-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); border-color: rgba(255, 215, 0, 0.2); }
+        .game-rank { font-size: 3.5em; font-weight: 800; min-width: 80px; text-align: center; line-height: 1; position: relative; z-index: 1; }
+        .game-card:nth-child(1) .game-rank { color: #ffd700; text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+        .game-card:nth-child(2) .game-rank { color: #c0c0c0; text-shadow: 0 0 15px rgba(192,192,192,0.4); }
+        .game-card:nth-child(3) .game-rank { color: #cd7f32; text-shadow: 0 0 15px rgba(205,127,50,0.4); }
+        .game-card:nth-child(n+4) .game-rank { color: #556688; }
+        .game-info { flex: 1; position: relative; z-index: 1; }
+        .game-title { font-size: 1.5em; font-weight: 700; color: #ffffff; margin-bottom: 5px; }
+        .game-meta { display: flex; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
+        .game-tag { font-size: 0.8em; padding: 4px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.08); color: #aab8d4; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .game-tag.genre { background: rgba(100, 149, 237, 0.15); border-color: rgba(100, 149, 237, 0.3); color: #88bbff; }
+        .game-tag.platform { background: rgba(50, 205, 50, 0.12); border-color: rgba(50, 205, 50, 0.25); color: #77dd77; }
+        .game-description { color: #b0bdd0; line-height: 1.7; font-size: 0.95em; }
+        .game-why { margin-top: 12px; padding: 12px 16px; background: rgba(255, 215, 0, 0.06); border-left: 3px solid rgba(255, 215, 0, 0.4); border-radius: 0 10px 10px 0; font-size: 0.9em; color: #ccbb88; line-height: 1.6; }
+        .game-why strong { color: #ffd700; }
+
+        .ornament { position: fixed; font-size: 2em; opacity: 0.15; z-index: 1; animation: sway 4s ease-in-out infinite; }
+        @keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+        /* ===== СЕКЦИЯ ИГРЫ ===== */
+        .game-section {
+            max-width: 1000px; margin: 40px auto; padding: 40px 20px;
+            position: relative; z-index: 10;
+        }
+        .game-section h2 {
+            text-align: center; font-size: 2.5em; color: #ffd700; margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        .game-section .section-sub { text-align: center; color: #8899bb; margin-bottom: 30px; }
+
+        .platformer-wrapper {
+            background: linear-gradient(145deg, rgba(20, 25, 60, 0.9), rgba(15, 20, 50, 0.95));
+            border: 2px solid rgba(255, 215, 0, 0.2); border-radius: 24px;
+            padding: 25px; position: relative;
+        }
+
+        .game-hud {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px; flex-wrap: wrap; gap: 10px;
+        }
+        .hud-item {
+            background: rgba(0,0,0,0.3); padding: 8px 16px; border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1); font-size: 0.9em;
+        }
+        .hud-item strong { color: #ffd700; }
+
+        #gameCanvas {
+            display: block; width: 100%; height: auto;
+            background: linear-gradient(180deg, #1a2550 0%, #2a3570 50%, #3a4580 100%);
+            border-radius: 16px; border: 2px solid rgba(255,215,0,0.15);
+            image-rendering: pixelated;
+        }
+
+        .game-controls {
+            margin-top: 15px; text-align: center; color: #aab8d4; font-size: 0.9em;
+        }
+        .key {
+            display: inline-block; background: rgba(255,215,0,0.15); color: #ffd700;
+            padding: 3px 10px; border-radius: 6px; margin: 0 3px;
+            border: 1px solid rgba(255,215,0,0.3); font-family: monospace; font-weight: 700;
+        }
+
+        /* Оверлеи игры */
+        .game-overlay {
+            position: absolute; top: 25px; left: 25px; right: 25px; bottom: 25px;
+            background: rgba(10, 14, 39, 0.95); backdrop-filter: blur(10px);
+            border-radius: 16px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 30px; z-index: 20;
+        }
+        .game-overlay.hidden { display: none; }
+        .game-overlay h3 {
+            font-size: 2.5em; color: #ffd700; margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+        .game-overlay p { color: #d0d8e8; margin-bottom: 20px; line-height: 1.6; max-width: 500px; }
+
+        .btn {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #1a1040; border: none; padding: 12px 30px;
+            font-size: 1.1em; font-weight: 700; border-radius: 30px;
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Montserrat', sans-serif; margin: 5px;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,215,0,0.4); }
+        .btn:active { transform: translateY(0); }
+        .btn.secondary { background: linear-gradient(135deg, #4488ff, #2255cc); color: #fff; }
+
+        .upgrade-options {
+            display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin-top: 15px;
+        }
+        .upgrade-card {
+            background: rgba(255,255,255,0.05); border: 2px solid rgba(255,215,0,0.3);
+            border-radius: 16px; padding: 20px; width: 180px; cursor: pointer;
+            transition: all 0.3s; text-align: center;
+        }
+        .upgrade-card:hover {
+            transform: translateY(-5px); border-color: #ffd700;
+            background: rgba(255,215,0,0.1); box-shadow: 0 10px 25px rgba(255,215,0,0.2);
+        }
+        .upgrade-card .icon { font-size: 2.5em; margin-bottom: 8px; }
+        .upgrade-card .name { color: #ffd700; font-weight: 700; margin-bottom: 5px; }
+        .upgrade-card .desc { color: #aab8d4; font-size: 0.85em; }
+
+        .footer { text-align: center; padding: 30px; color: #556688; font-size: 0.85em; position: relative; z-index: 10; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer .tree-line { font-size: 1.5em; margin-bottom: 10px; letter-spacing: 5px; }
+
+        @media (max-width: 700px) {
+            .header h1 { font-size: 2.2em; }
+            .game-card { flex-direction: column; gap: 10px; padding: 20px; }
+            .game-rank { font-size: 2.5em; min-width: auto; }
+            .timer-box { min-width: 80px; padding: 15px; }
+            .timer-number { font-size: 2em; }
+            .greeting-card { padding: 25px; }
+            .greeting-card h2 { font-size: 2em; }
+            .upgrade-card { width: 140px; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="garland" id="garland"></div>
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <div class="ornament" style="top:15%; left:3%;">🎄</div>
+    <div class="ornament" style="top:35%; right:4%; animation-delay:1s;">⭐</div>
+    <div class="ornament" style="top:55%; left:2%; animation-delay:2s;">🎁</div>
+    <div class="ornament" style="top:75%; right:3%; animation-delay:0.5s;">🔔</div>
+    <div class="ornament" style="top:90%; left:5%; animation-delay:1.5s;">🎅</div>
+
+    <header class="header">
+        <div class="emoji-line">🎮 🎄 🎮</div>
+        <h1>Топ Игр 2026 Года</h1>
+        <p class="subtitle">Лучшие игры уходящего года — выбор редакции</p>
+    </header>
+
+    <section class="timer-section">
+        <h2 class="timer-title">⏰ До Нового 2027 Года осталось:</h2>
+        <div class="timer-container">
+            <div class="timer-box"><div class="timer-number" id="days">--</div><div class="timer-label">дней</div></div>
+            <div class="timer-box"><div class="timer-number" id="hours">--</div><div class="timer-label">часов</div></div>
+            <div class="timer-box"><div class="timer-number" id="minutes">--</div><div class="timer-label">минут</div></div>
+            <div class="timer-box"><div class="timer-number" id="seconds">--</div><div class="timer-label">секунд</div></div>
+        </div>
+    </section>
+
+    <section class="greeting-section">
+        <div class="greeting-card">
+            <h2>🎅 С Наступающим Новым 2027 Годом! 🎄</h2>
+            <span class="greeting-emoji">🎆 🥂 🎆</span>
+            <p>
+                Дорогие геймеры! Пусть новый год принесёт вам <strong style="color:#ffd700;">эпические победы</strong>,
+                <strong style="color:#ff6b6b;">незабываемые приключения</strong> и <strong style="color:#77dd77;">море положительных эмоций</strong>!
+                Пусть каждый уровень проходится с первого раза, лут будет легендарным,
+                а пинг — минимальным! 🎮✨<br><br>
+                Желаем, чтобы 2027 год стал ещё более урожайным на крутые релизы,
+                а ваши игровые мечты сбылись! С праздником! 🥳🎉
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== НОВАЯ СЕКЦИЯ: ПЛАТФОРМЕР ===== -->
+    <section class="game-section">
+        <h2>🎮 Бонус: Новогодний Платформер!</h2>
+        <p class="section-sub">Пройди 10 уровней, прокачай героя и победи Босса Зимы ❄️</p>
+
+        <div class="platformer-wrapper">
+            <div class="game-hud">
+                <div class="hud-item">❤️ HP: <strong id="hudHp">100/100</strong></div>
+                <div class="hud-item">⚔️ Урон: <strong id="hudDmg">10</strong></div>
+                <div class="hud-item">🏃 Скорость: <strong id="hudSpd">5</strong></div>
+                <div class="hud-item">🦘 Прыжок: <strong id="hudJmp">12</strong></div>
+                <div class="hud-item">🎯 Уровень: <strong id="hudLvl">1/10</strong></div>
+            </div>
+
+            <canvas id="gameCanvas" width="900" height="500"></canvas>
+
+            <div class="game-controls">
+                <span class="key">A</span> / <span class="key">D</span> или <span class="key">←</span> / <span class="key">→</span> — движение &nbsp;|&nbsp;
+                <span class="key">W</span> / <span class="key">↑</span> / <span class="key">Space</span> — прыжок &nbsp;|&nbsp;
+                <span class="key">J</span> / <span class="key">F</span> — атака мечом
+            </div>
+
+            <!-- Стартовый оверлей -->
+            <div class="game-overlay" id="startOverlay">
+                <h3>🎄 Новогодний Платформер 🎄</h3>
+                <p>
+                    Помоги Санта-Воину пройти через 10 заснеженных уровней!<br>
+                    Сражайся со злыми снеговиками ⛄, улучшай героя и победи <strong style="color:#ff6b6b;">Босса Зимы</strong> на 10 уровне! ❄️
+                </p>
+                <button class="btn" onclick="startGame()">🎮 Начать Игру</button>
+            </div>
+
+            <!-- Оверлей прокачки -->
+            <div class="game-overlay hidden" id="upgradeOverlay">
+                <h3>🎁 Уровень пройден!</h3>
+                <p>Выбери одно улучшение для героя:</p>
+                <div class="upgrade-options" id="upgradeOptions"></div>
+            </div>
+
+            <!-- Оверлей поражения -->
+            <div class="game-overlay hidden" id="gameOverOverlay">
+                <h3 style="color:#ff6b6b;">💀 Поражение!</h3>
+                <p id="gameOverText">Снежный воин пал в бою...</p>
+                <button class="btn" onclick="restartLevel()">🔄 Повторить Уровень</button>
+                <button class="btn secondary" onclick="restartGame()">🏠 Начать Заново</button>
+            </div>
+
+            <!-- Оверлей победы -->
+            <div class="game-overlay hidden" id="victoryOverlay">
+                <h3>🏆 ПОБЕДА! 🏆</h3>
+                <p>Ты победил Босса Зимы и спас Новый Год! 🎄✨<br>Санта-Воин — легенда!</p>
+                <button class="btn" onclick="restartGame()">🎮 Играть Снова</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТОП ИГР -->
+    <section class="games-section">
+        <h2>🏆 Топ-10 Игр 2026 Года</h2>
+        <p class="section-sub">Каждая игра заслужила своё место — и вот почему</p>
+
+        <div class="game-card"><div class="game-rank">#1</div><div class="game-info"><div class="game-title">Grand Theft Auto VI</div><div class="game-meta"><span class="game-tag genre">Экшн / Открытый мир</span><span class="game-tag platform">PS5 / Xbox Series</span></div><p class="game-description">Долгожданное возвращение в Vice City. Rockstar Games представила масштабнейшую игру в серии с двумя главными героями.</p><div class="game-why"><strong>🏆 Почему №1:</strong> Самое ожидаемое развлекательное медиа в истории. Игра побила все рекорды предзаказов.</div></div></div>
+
+        <div class="game-card"><div class="game-rank">#2</div><div class="game-info"><div class="game-title">Death Stranding 2: On The Beach</div><div class="game-meta"><span class="game-tag genre">Экшн / Приключения</span><span class="game-tag platform">PS5</span></div><p class="game-description">Продолжение уникальной истории Сэма Бриджеса от Хидео Кодзимы.</p><div class="game-why"><strong>🥈 Почему №2:</strong> Кодзима снова создал нечто неповторимое.</div></div></div>
+
+        <div class="game-card"><div class="game-rank">#3</div><div class="game-info"><div class="game-title">Ghost of Yōtei</div><div class="game-meta"><span class="game-tag genre">Экшн RPG</span><span class="game-tag platform">PS5</span></div><p class="game-description">Духовный наследник Ghost of Tsushima. Новая героиня — Ацако.</p><div class="game-why"><strong>🥉 Почему №3:</strong> Sucker Punch превзошли сами себя.</div></div></div>
+
+        <div class="game-card"><div class="game-rank">#4</div><div class="game-info"><div class="game-title">Metroid Prime 4: Beyond</div><div class="game-meta"><span class="game-tag genre">Шутер от первого лица</span><span class="game-tag platform">Nintendo Switch 2</span></div><p class="game-description">Самус Аран возвращается!</p><div class="game-why"><strong>🎯 Почему №4:</strong> Эталонный метроидвания-шутер.</div></div></div>
+
+        <div class="game-card"><div class="game-rank">#5</div><div class="game-info"><div class="game-title">Fable</div><div class="game-meta"><span class="game-tag genre">Action RPG</span><span class="game-tag platform">Xbox / PC</span></div><p class="game-description">Playground Games воссоздали легендарную серию Fable с нуля.</p><div class="game-why"><strong>🎯 Почему №5:</strong> Лучшая RPG в каталоге Xbox 2026 года.</div></div></div>
+
+        <div class="game-card"><div class="game-rank">#6</div><div class="game-info"><div class="game-title">Monster Hunter Wilds</div><div class="game-meta"><span class="game-tag genre">Action RPG / Кооператив</span><span class="game-tag platform">PS5 / Xbox / PC</span></div><p class="game-description">Capcom вывели серию на новый уровень.</p><div class="game-why"><strong>🎯 Почему №6:</strong> Квинтэссенция Monster Hunter.</div></div></div>
+
+        <div class="game-card"><div class="game-rank">#7</div><div class="game-info"><div class="game-title">Assassin's Creed Shadows</div><div class="game-meta"><span class="game-tag genre">Экшн / Стелс</span><span class="game-tag platform">PS5 / Xbox / PC</span></div><p class="game-description">Феодальная Япония в эпоху Сэнгоку.</p><div class="game-why"><strong>🎯 Почему №7:</strong> То, чего фанаты ждали годами.</div></div></div>
+
+        <div class="game-card"><div class="game-rank">#8</div><div class="game-info"><div class="game-title">Hollow Knight: Silksong</div><div class="game-meta"><span class="game-tag genre">Метроидвания / Инди</span><span class="game-tag platform">Все платформы</span></div><p class="game-description">Наконец-то! Хорнет отправляется в новое путешествие.</p><div class="game-why"><strong>🎯 Почему №8:</strong> Ожидание того стоило.</div></div></div>
+
+        <div class="game-card"><div class="game-rank">#9</div><div class="game-info"><div class="game-title">Civilization VII</div><div class="game-meta"><span class="game-tag genre">Пошаговая стратегия</span><span class="game-tag platform">PC / Консоли</span></div><p class="game-description">Firaxis переосмыслили формулу серии.</p><div class="game-why"><strong>🎯 Почему №9:</strong> Лучшая стратегия года.</div></div></div>
+
+        <div class="game-card"><div class="game-rank">#10</div><div class="game-info"><div class="game-title">Pokémon Legends: Z-A</div><div class="game-meta"><span class="game-tag genre">Action RPG</span><span class="game-tag platform">Nintendo Switch 2</span></div><p class="game-description">Game Freak совершили революцию в серии.</p><div class="game-why"><strong>🎯 Почему №10:</strong> То, чем Pokémon должна была стать давно.</div></div></div>
+    </section>
+
+    <footer class="footer">
+        <div class="tree-line">🎄🎁🎄🎁🎄</div>
+        <p>Сделано с ❤️ и новогодним настроением | 2026 → 2027 🎆</p>
+    </footer>
+
+    <script>
+        // ===== ТАЙМЕР =====
+        function updateTimer() {
+            const now = new Date();
+            const newYear = new Date(now.getFullYear() + 1, 0, 1);
+            const diff = newYear - now;
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '🎉';
+                document.getElementById('hours').textContent = '🎊';
+                document.getElementById('minutes').textContent = '🥳';
+                document.getElementById('seconds').textContent = '🎆';
+                document.querySelector('.timer-title').textContent = '🎆 С Новым 2027 Годом! 🎆';
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // ===== СНЕЖИНКИ =====
+        function createSnowflakes() {
+            const container = document.getElementById('snowflakes');
+            const snowSymbols = ['❄', '❅', '❆', '✦', '•'];
+            for (let i = 0; i < 50; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.fontSize = (Math.random() * 1.2 + 0.4) + 'em';
+                flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                flake.style.animationDelay = (Math.random() * 10) + 's';
+                flake.style.opacity = Math.random() * 0.6 + 0.2;
+                container.appendChild(flake);
+            }
+        }
+        createSnowflakes();
+
+        // ===== ГИРЛЯНДА =====
+        function createGarland() {
+            const garland = document.getElementById('garland');
+            const count = Math.floor(window.innerWidth / 20);
+            for (let i = 0; i < count; i++) {
+                const light = document.createElement('div');
+                light.className = 'garland-light';
+                garland.appendChild(light);
+            }
+        }
+        createGarland();
+
+        // ===== АНИМАЦИЯ КАРТОЧЕК =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.game-card').forEach((card, i) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `opacity 0.6s ease ${i * 0.1}s, transform 0.6s ease ${i * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // ==========================================
+        // ===== ПЛАТФОРМЕР: НОВОГОДНИЙ ГЕРОЙ =====
+        // ==========================================
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+
+        // Состояние игры
+        const game = {
+            running: false,
+            level: 1,
+            maxLevel: 10,
+            keys: {},
+            cameraX: 0,
+            levelWidth: 2500,
+            particles: [],
+            floatingTexts: []
+        };
+
+        // Игрок
+        const player = {
+            x: 50, y: 300, w: 32, h: 44,
+            vx: 0, vy: 0,
+            speed: 5, jumpPower: 12,
+            hp: 100, maxHp: 100,
+            damage: 10,
+            onGround: false,
+            facing: 1, // 1 - вправо, -1 - влево
+            attacking: 0, // таймер атаки
+            attackCooldown: 0,
+            invulnerable: 0,
+            animFrame: 0,
+            animTimer: 0
+        };
+
+        // Уровни
+        let platforms = [];
+        let enemies = [];
+        let coins = [];
+        let goal = null;
+        let boss = null;
+
+        // Ввод
+        window.addEventListener('keydown', e => {
+            game.keys[e.key.toLowerCase()] = true;
+            if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase())) {
+                e.preventDefault();
+            }
+        });
+        window.addEventListener('keyup', e => {
+            game.keys[e.key.toLowerCase()] = false;
+        });
+
+        // Генерация уровня
+        function generateLevel(levelNum) {
+            platforms = [];
+            enemies = [];
+            coins = [];
+            boss = null;
+
+            // Земля
+            platforms.push({ x: 0, y: H - 40, w: game.levelWidth, h: 40, type: 'ground' });
+
+            const isBossLevel = levelNum === 10;
+            const difficulty = levelNum;
+
+            // Платформы
+            const platformCount = 8 + levelNum * 2;
+            for (let i = 0; i < platformCount; i++) {
+                const x = 200 + i * (game.levelWidth - 400) / platformCount + (Math.random() - 0.5) * 80;
+                const y = H - 100 - Math.random() * 250;
+                const w = 80 + Math.random() * 100;
+                platforms.push({ x, y, w, h: 16, type: 'platform' });
+            }
+
+            // Шипы (с 4 уровня)
+            if (levelNum >= 4 && !isBossLevel) {
+                const spikeCount = Math.floor(levelNum / 2);
+                for (let i = 0; i < spikeCount; i++) {
+                    const x = 400 + Math.random() * (game.levelWidth - 600);
+                    platforms.push({ x, y: H - 55, w: 40, h: 15, type: 'spike' });
+                }
+            }
+
+            // Враги (снеговички)
+            if (!isBossLevel) {
+                const enemyCount = 2 + Math.floor(levelNum * 0.8);
+                for (let i = 0; i < enemyCount; i++) {
+                    const x = 300 + i * (game.levelWidth - 500) / enemyCount + Math.random() * 100;
+                    enemies.push({
+                        x, y: H - 80, w: 30, h: 38,
+                        vx: (1 + levelNum * 0.15) * (Math.random() > 0.5 ? 1 : -1),
+                        hp: 20 + levelNum * 5,
+                        maxHp: 20 + levelNum * 5,
+                        damage: 5 + levelNum * 2,
+                        startX: x,
+                        range: 100 + Math.random() * 80,
+                        type: 'snowman',
+                        hitFlash: 0
+                    });
+                }
+            }
+
+            // Монетки
+            const coinCount = 5 + levelNum;
+            for (let i = 0; i < coinCount; i++) {
+                const x = 200 + Math.random() * (game.levelWidth - 400);
+                const y = H - 100 - Math.random() * 200;
+                coins.push({ x, y, w: 16, h: 16, collected: false, bob: Math.random() * Math.PI * 2 });
+            }
+
+            // Цель (флаг)
+            goal = { x: game.levelWidth - 80, y: H - 120, w: 30, h: 80 };
+
+            // Босс на 10 уровне
+            if (isBossLevel) {
+                boss = {
+                    x: game.levelWidth - 250, y: H - 180, w: 80, h: 140,
+                    vx: 0, vy: 0,
+                    hp: 500, maxHp: 500,
+                    damage: 25,
+                    phase: 1,
+                    attackTimer: 0,
+                    attackType: null,
+                    hitFlash: 0,
+                    facing: -1,
+                    projectiles: [],
+                    jumpTimer: 0,
+                    onGround: true
+                };
+            }
+
+            // Сброс позиции игрока
+            player.x = 50;
+            player.y = H - 150;
+            player.vx = 0;
+            player.vy = 0;
+            player.hp = player.maxHp;
+            game.cameraX = 0;
+        }
+
+        // Обновление HUD
+        function updateHud() {
+            document.getElementById('hudHp').textContent = `${Math.max(0, Math.floor(player.hp))}/${player.maxHp}`;
+            document.getElementById('hudDmg').textContent = player.damage;
+            document.getElementById('hudSpd').textContent = player.speed.toFixed(1);
+            document.getElementById('hudJmp').textContent = player.jumpPower.toFixed(1);
+            document.getElementById('hudLvl').textContent = `${game.level}/${game.maxLevel}`;
+        }
+
+        // Физика и коллизии
+        function rectCollide(a, b) {
+            return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+        }
+
+        function applyPhysics(entity) {
+            entity.vy += 0.6; // гравитация
+            if (entity.vy > 15) entity.vy = 15;
+
+            // Горизонтальное движение
+            entity.x += entity.vx;
+            for (const p of platforms) {
+                if (p.type === 'spike') continue;
+                if (rectCollide(entity, p)) {
+                    if (entity.vx > 0) entity.x = p.x - entity.w;
+                    else if (entity.vx < 0) entity.x = p.x + p.w;
+                }
+            }
+
+            // Вертикальное
+            entity.y += entity.vy;
+            entity.onGround = false;
+            for (const p of platforms) {
+                if (p.type === 'spike') continue;
+                if (rectCollide(entity, p)) {
+                    if (entity.vy > 0) {
+                        entity.y = p.y - entity.h;
+                        entity.vy = 0;
+                        entity.onGround = true;
+                    } else if (entity.vy < 0) {
+                        entity.y = p.y + p.h;
+                        entity.vy = 0;
+                    }
+                }
+            }
+
+            // Шипы
+            for (const p of platforms) {
+                if (p.type === 'spike' && rectCollide(entity, p)) {
+                    return 'spike';
+                }
+            }
+
+            // Падение за границы
+            if (entity.y > H + 200) return 'fell';
+            return null;
+        }
+
+        // Обновление игрока
+        function updatePlayer() {
+            // Движение
+            let moveX = 0;
+            if (game.keys['a'] || game.keys['arrowleft']) moveX -= 1;
+            if (game.keys['d'] || game.keys['arrowright']) moveX += 1;
+
+            player.vx = moveX * player.speed;
+            if (moveX !== 0) player.facing = moveX;
+
+            // Прыжок
+            if ((game.keys['w'] || game.keys['arrowup'] || game.keys[' ']) && player.onGround) {
+                player.vy = -player.jumpPower;
+                player.onGround = false;
+                spawnParticles(player.x + player.w/2, player.y + player.h, '#ffffff', 5);
+            }
+
+            // Атака
+            if (player.attackCooldown > 0) player.attackCooldown--;
+            if ((game.keys['j'] || game.keys['f']) && player.attackCooldown === 0) {
+                player.attacking = 15;
+                player.attackCooldown = 25;
+                // Хитбокс атаки
+                const attackBox = {
+                    x: player.facing === 1 ? player.x + player.w : player.x - 40,
+                    y: player.y,
+                    w: 40, h: player.h
+                };
+                // По врагам
+                for (const e of enemies) {
+                    if (e.hp > 0 && rectCollide(attackBox, e)) {
+                        e.hp -= player.damage;
+                        e.hitFlash = 10;
+                        e.vx = player.facing * 3;
+                        spawnParticles(e.x + e.w/2, e.y + e.h/2, '#ff6b6b', 8);
+                        addFloatingText(e.x, e.y, `-${player.damage}`, '#ff6b6b');
+                    }
+                }
+                // По боссу
+                if (boss && boss.hp > 0 && rectCollide(attackBox, boss)) {
+                    boss.hp -= player.damage;
+                    boss.hitFlash = 10;
+                    spawnParticles(boss.x + boss.w/2, boss.y + boss.h/2, '#ff6b6b', 12);
+                    addFloatingText(boss.x + boss.w/2, boss.y, `-${player.damage}`, '#ff6b6b');
+                }
+            }
+            if (player.attacking > 0) player.attacking--;
+
+            // Неуязвимость
+            if (player.invulnerable > 0) player.invulnerable--;
+
+            // Физика
+            const result = applyPhysics(player);
+            if (result === 'spike') {
+                damagePlayer(20);
+                player.vy = -8;
+            }
+            if (result === 'fell') {
+                damagePlayer(player.maxHp);
+            }
+
+            // Границы уровня
+            if (player.x < 0) player.x = 0;
+            if (player.x + player.w > game.levelWidth) player.x = game.levelWidth - player.w;
+
+            // Камера
+            const targetCam = player.x - W / 2 + player.w / 2;
+            game.cameraX += (targetCam - game.cameraX) * 0.1;
+            if (game.cameraX < 0) game.cameraX = 0;
+            if (game.cameraX > game.levelWidth - W) game.cameraX = game.levelWidth - W;
+
+            // Анимация
+            player.animTimer++;
+            if (player.animTimer > 8) {
+                player.animTimer = 0;
+                player.animFrame = (player.animFrame + 1) % 4;
+            }
+        }
+
+        function damagePlayer(amount) {
+            if (player.invulnerable > 0) return;
+            player.hp -= amount;
+            player.invulnerable = 60;
+            spawnParticles(player.x + player.w/2, player.y + player.h/2, '#ff0000', 10);
+            if (player.hp <= 0) {
+                gameOver();
+            }
+        }
+
+        // Обновление врагов
+        function updateEnemies() {
+            for (const e of enemies) {
+                if (e.hp <= 0) continue;
+                if (e.hitFlash > 0) e.hitFlash--;
+
+                // Патрулирование
+                e.x += e.vx;
+                if (e.x < e.startX - e.range || e.x > e.startX + e.range) {
+                    e.vx *= -1;
+                }
+
+                // Столкновение с игроком
+                if (player.invulnerable === 0 && rectCollide(player, e)) {
+                    damagePlayer(e.damage);
+                    player.vx = (player.x < e.x ? -1 : 1) * 5;
+                    player.vy = -6;
+                }
+            }
+            // Убираем убитых (с эффектом)
+            enemies = enemies.filter(e => {
+                if (e.hp <= 0) {
+                    spawnParticles(e.x + e.w/2, e.y + e.h/2, '#ffffff', 15);
+                    return false;
+                }
+                return true;
+            });
+        }
+
+        // Обновление босса
+        function updateBoss() {
+            if (!boss || boss.hp <= 0) return;
+            if (boss.hitFlash > 0) boss.hitFlash--;
+
+            boss.attackTimer++;
+
+            // Фазы босса
+            if (boss.hp < boss.maxHp * 0.5 && boss.phase === 1) {
+                boss.phase = 2;
+                addFloatingText(boss.x, boss.y - 30, 'ЯРОСТЬ!', '#ff4444');
+            }
+
+            // ИИ босса
+            const dx = player.x - boss.x;
+            boss.facing = dx > 0 ? 1 : -1;
+
+            // Движение к игроку
+            const bossSpeed = boss.phase === 2 ? 2.5 : 1.5;
+            if (Math.abs(dx) > 100) {
+                boss.vx = boss.facing * bossSpeed;
+            } else {
+                boss.vx = 0;
+            }
+
+            // Атаки
+            const attackInterval = boss.phase === 2 ? 80 : 120;
+            if (boss.attackTimer >= attackInterval) {
+                boss.attackTimer = 0;
+                const attackRoll = Math.random();
+                if (attackRoll < 0.4) {
+                    // Прыжок-удар
+                    if (boss.onGround) {
+                        boss.vy = -15;
+                        boss.vx = boss.facing * 6;
+                        boss.onGround = false;
+                    }
+                } else if (attackRoll < 0.7) {
+                    // Снежки
+                    for (let i = 0; i < (boss.phase === 2 ? 3 : 2); i++) {
+                        boss.projectiles.push({
+                            x: boss.x + boss.w/2,
+                            y: boss.y + 40,
+                            vx: boss.facing * (5 + i * 1.5),
+                            vy: -3 + i * 2,
+                            w: 18, h: 18,
+                            life: 180
+                        });
+                    }
+                } else {
+                    // Рывок
+                    boss.vx = boss.facing * 10;
+                    setTimeout(() => { if (boss) boss.vx = 0; }, 300);
+                }
+            }
+
+            applyPhysics(boss);
+
+            // Столкновение с игроком
+            if (player.invulnerable === 0 && rectCollide(player, boss)) {
+                damagePlayer(boss.damage);
+                player.vx = (player.x < boss.x ? -1 : 1) * 8;
+                player.vy = -8;
+            }
+
+            // Снаряды
+            for (const p of boss.projectiles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.3;
+                p.life--;
+                if (player.invulnerable === 0 && rectCollide(player, p)) {
+                    damagePlayer(15);
+                    p.life = 0;
+                }
+            }
+            boss.projectiles = boss.projectiles.filter(p => p.life > 0 && p.y < H + 50);
+
+            // Смерть босса
+            if (boss.hp <= 0) {
+                spawnParticles(boss.x + boss.w/2, boss.y + boss.h/2, '#ffd700', 50);
+                setTimeout(() => victory(), 1500);
+            }
+        }
+
+        // Монетки
+        function updateCoins() {
+            for (const c of coins) {
+                if (c.collected) continue;
+                c.bob += 0.1;
+                if (rectCollide(player, { x: c.x, y: c.y + Math.sin(c.bob) * 3, w: c.w, h: c.h })) {
+                    c.collected = true;
+                    spawnParticles(c.x + c.w/2, c.y + c.h/2, '#ffd700', 8);
+                    addFloatingText(c.x, c.y, '+5 HP', '#77dd77');
+                    player.hp = Math.min(player.maxHp, player.hp + 5);
+                }
+            }
+        }
+
+        // Цель
+        function checkGoal() {
+            if (boss && boss.hp > 0) return; // На уровне босса цель не работает
+            if (goal && rectCollide(player, goal)) {
+                levelComplete();
+            }
+        }
+
+        // Частицы
+        function spawnParticles(x, y, color, count) {
+            for (let i = 0; i < count; i++) {
+                game.particles.push({
+                    x, y,
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: (Math.random() - 0.5) * 6 - 2,
+                    life: 30 + Math.random() * 20,
+                    color,
+                    size: 2 + Math.random() * 3
+                });
+            }
+        }
+
+        function updateParticles() {
+            for (const p of game.particles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.2;
+                p.life--;
+            }
+            game.particles = game.particles.filter(p => p.life > 0);
+        }
+
+        // Всплывающий текст
+        function addFloatingText(x, y, text, color) {
+            game.floatingTexts.push({ x, y, text, color, life: 60, vy: -1.5 });
+        }
+
+        function updateFloatingTexts() {
+            for (const t of game.floatingTexts) {
+                t.y += t.vy;
+                t.life--;
+            }
+            game.floatingTexts = game.floatingTexts.filter(t => t.life > 0);
+        }
+
+        // ===== ОТРИСОВКА =====
+        function draw() {
+            // Фон - градиент неба
+            const grad = ctx.createLinearGradient(0, 0, 0, H);
+            if (game.level === 10) {
+                grad.addColorStop(0, '#2a0a0a');
+                grad.addColorStop(1, '#5a1a1a');
+            } else {
+                grad.addColorStop(0, '#1a2550');
+                grad.addColorStop(1, '#3a4580');
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Далёкие горы (параллакс)
+            ctx.save();
+            ctx.translate(-game.cameraX * 0.3, 0);
+            ctx.fillStyle = 'rgba(100, 120, 180, 0.4)';
+            for (let i = 0; i < 8; i++) {
+                const mx = i * 400;
+                ctx.beginPath();
+                ctx.moveTo(mx, H - 40);
+                ctx.lineTo(mx + 200, H - 200);
+                ctx.lineTo(mx + 400, H - 40);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // Снежинки на фоне
+            ctx.save();
+            ctx.translate(-game.cameraX * 0.5, 0);
+            ctx.fillStyle = 'rgba(255,255,255,0.5)';
+            for (let i = 0; i < 30; i++) {
+                const sx = (i * 137 + Date.now() * 0.02) % (game.levelWidth + 200);
+                const sy = (i * 97 + Date.now() * 0.05) % H;
+                ctx.fillRect(sx, sy, 2, 2);
+            }
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(-game.cameraX, 0);
+
+            // Платформы
+            for (const p of platforms) {
+                if (p.type === 'ground') {
+                    // Снежная земля
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(p.x, p.y, p.w, 8);
+                    ctx.fillStyle = '#8b6f47';
+                    ctx.fillRect(p.x, p.y + 8, p.w, p.h - 8);
+                } else if (p.type === 'platform') {
+                    // Деревянная платформа со снегом
+                    ctx.fillStyle = '#6b4423';
+                    ctx.fillRect(p.x, p.y + 4, p.w, p.h - 4);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(p.x, p.y, p.w, 6);
+                    ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+                    ctx.strokeRect(p.x, p.y, p.w, p.h);
+                } else if (p.type === 'spike') {
+                    ctx.fillStyle = '#888';
+                    for (let i = 0; i < p.w; i += 10) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x + i, p.y + p.h);
+                        ctx.lineTo(p.x + i + 5, p.y);
+                        ctx.lineTo(p.x + i + 10, p.y + p.h);
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // Монетки
+            for (const c of coins) {
+                if (c.collected) continue;
+                const cy = c.y + Math.sin(c.bob) * 3;
+                ctx.fillStyle = '#ffd700';
+                ctx.beginPath();
+                ctx.arc(c.x + c.w/2, cy + c.h/2, 8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffaa00';
+                ctx.fillRect(c.x + c.w/2 - 1, cy + 3, 2, 10);
+                ctx.strokeStyle = '#aa7700';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+
+            // Цель (флаг)
+            if (goal && (!boss || boss.hp <= 0)) {
+                ctx.fillStyle = '#8b4513';
+                ctx.fillRect(goal.x + 12, goal.y, 4, goal.h);
+                ctx.fillStyle = '#ff4444';
+                ctx.beginPath();
+                ctx.moveTo(goal.x + 16, goal.y);
+                ctx.lineTo(goal.x + 40, goal.y + 10);
+                ctx.lineTo(goal.x + 16, goal.y + 20);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '14px Arial';
+                ctx.fillText('🎄', goal.x + 20, goal.y + 15);
+            }
+
+            // Враги (снеговики)
+            for (const e of enemies) {
+                if (e.hp <= 0) continue;
+                const flash = e.hitFlash > 0;
+                // Тело
+                ctx.fillStyle = flash ? '#ff8888' : '#ffffff';
+                ctx.beginPath();
+                ctx.arc(e.x + e.w/2, e.y + e.h - 12, 14, 0, Math.PI * 2);
+                ctx.fill();
+                // Голова
+                ctx.beginPath();
+                ctx.arc(e.x + e.w/2, e.y + 10, 10, 0, Math.PI * 2);
+                ctx.fill();
+                // Глаза (злые)
+                ctx.fillStyle = '#000';
+                ctx.fillRect(e.x + 10, e.y + 8, 3, 3);
+                ctx.fillRect(e.x + 18, e.y + 8, 3, 3);
+                // Красный шарф
+                ctx.fillStyle = '#ff3333';
+                ctx.fillRect(e.x + 6, e.y + 18, 18, 3);
+                // HP бар
+                ctx.fillStyle = '#000';
+                ctx.fillRect(e.x, e.y - 8, e.w, 4);
+                ctx.fillStyle = '#ff4444';
+                ctx.fillRect(e.x, e.y - 8, e.w * (e.hp / e.maxHp), 4);
+            }
+
+            // Босс
+            if (boss && boss.hp > 0) {
+                const flash = boss.hitFlash > 0;
+                // Тело
+                ctx.fillStyle = flash ? '#ff8888' : (boss.phase === 2 ? '#88aaff' : '#ffffff');
+                ctx.beginPath();
+                ctx.arc(boss.x + boss.w/2, boss.y + boss.h - 40, 38, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(boss.x + boss.w/2, boss.y + 40, 28, 0, Math.PI * 2);
+                ctx.fill();
+                // Корона
+                ctx.fillStyle = '#ffd700';
+                ctx.beginPath();
+                ctx.moveTo(boss.x + 20, boss.y + 15);
+                ctx.lineTo(boss.x + 30, boss.y);
+                ctx.lineTo(boss.x + 40, boss.y + 10);
+                ctx.lineTo(boss.x + 50, boss.y);
+                ctx.lineTo(boss.x + 60, boss.y + 15);
+                ctx.lineTo(boss.x + 60, boss.y + 20);
+                ctx.lineTo(boss.x + 20, boss.y + 20);
+                ctx.fill();
+                // Злые глаза
+                ctx.fillStyle = boss.phase === 2 ? '#ff0000' : '#000';
+                ctx.fillRect(boss.x + 28, boss.y + 35, 6, 6);
+                ctx.fillRect(boss.x + 46, boss.y + 35, 6, 6);
+                // Зубы
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(boss.x + 30, boss.y + 55, 20, 4);
+                ctx.strokeStyle = '#000';
+                for (let i = 0; i < 5; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(boss.x + 30 + i*4, boss.y + 55);
+                    ctx.lineTo(boss.x + 30 + i*4, boss.y + 59);
+                    ctx.stroke();
+                }
+                // HP бар босса
+                const bossBarW = 300;
+                const bossBarX = W/2 - bossBarW/2 + game.cameraX;
+                ctx.restore();
+                ctx.save();
+                ctx.fillStyle = 'rgba(0,0,0,0.7)';
+                ctx.fillRect(bossBarX - 5, 20, bossBarW + 10, 30);
+                ctx.fillStyle = '#333';
+                ctx.fillRect(bossBarX, 25, bossBarW, 20);
+                const hpColor = boss.phase === 2 ? '#ff4444' : '#ff8844';
+                ctx.fillStyle = hpColor;
+                ctx.fillRect(bossBarX, 25, bossBarW * (boss.hp / boss.maxHp), 20);
+                ctx.strokeStyle = '#ffd700';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(bossBarX, 25, bossBarW, 20);
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 14px Montserrat';
+                ctx.textAlign = 'center';
+                ctx.fillText('❄️ БОСС ЗИМЫ ❄️', W/2, 42);
+                ctx.textAlign = 'left';
+                ctx.restore();
+                ctx.save();
+                ctx.translate(-game.cameraX, 0);
+
+                // Снаряды
+                for (const p of boss.projectiles) {
+                    ctx.fillStyle = '#aaddff';
+                    ctx.beginPath();
+                    ctx.arc(p.x + p.w/2, p.y + p.h/2, 9, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(p.x + p.w/2 - 2, p.y + p.h/2 - 2, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Игрок (Санта-Воин)
+            const px = player.x, py = player.y;
+            const flash = player.invulnerable > 0 && Math.floor(player.invulnerable / 4) % 2 === 0;
+            if (!flash) {
+                // Тело (красный костюм)
+                ctx.fillStyle = '#cc2222';
+                ctx.fillRect(px + 4, py + 16, 24, 20);
+                // Голова
+                ctx.fillStyle = '#ffdbac';
+                ctx.fillRect(px + 8, py + 4, 16, 14);
+                // Шапка Санты
+                ctx.fillStyle = '#cc2222';
+                ctx.fillRect(px + 6, py, 20, 8);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(px + 6, py + 6, 20, 3);
+                ctx.beginPath();
+                ctx.arc(px + 26, py + 2, 3, 0, Math.PI * 2);
+                ctx.fill();
+                // Глаза
+                ctx.fillStyle = '#000';
+                if (player.facing === 1) {
+                    ctx.fillRect(px + 17, py + 10, 2, 2);
+                    ctx.fillRect(px + 21, py + 10, 2, 2);
+                } else {
+                    ctx.fillRect(px + 9, py + 10, 2, 2);
+                    ctx.fillRect(px + 13, py + 10, 2, 2);
+                }
+                // Пояс
+                ctx.fillStyle = '#000';
+                ctx.fillRect(px + 4, py + 26, 24, 3);
+                ctx.fillStyle = '#ffd700';
+                ctx.fillRect(px + 13, py + 25, 6, 5);
+                // Ноги
+                ctx.fillStyle = '#222';
+                const legOffset = Math.abs(player.vx) > 0.1 ? Math.sin(player.animFrame * Math.PI / 2) * 3 : 0;
+                ctx.fillRect(px + 6, py + 36 + legOffset, 8, 8);
+                ctx.fillRect(px + 18, py + 36 - legOffset, 8, 8);
+                // Меч
+                if (player.attacking > 0) {
+                    ctx.fillStyle = '#cccccc';
+                    const swordX = player.facing === 1 ? px + player.w : px - 30;
+                    ctx.fillRect(swordX, py + 10, 30, 4);
+                    ctx.fillStyle = '#ffd700';
+                    ctx.fillRect(swordX + (player.facing === 1 ? 0 : 26), py + 8, 4, 8);
+                    // Эффект удара
+                    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                    ctx.beginPath();
+                    ctx.arc(swordX + 15, py + 12, 15, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Частицы
+            for (const p of game.particles) {
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.life / 50;
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+            }
+            ctx.globalAlpha = 1;
+
+            // Всплывающий текст
+            for (const t of game.floatingTexts) {
+                ctx.fillStyle = t.color;
+                ctx.globalAlpha = t.life / 60;
+                ctx.font = 'bold 14px Montserrat';
+                ctx.fillText(t.text, t.x, t.y);
+            }
+            ctx.globalAlpha = 1;
+
+            ctx.restore();
+
+            // Мини-индикатор прогресса уровня
+            const progress = player.x / game.levelWidth;
+            ctx.fillStyle = 'rgba(0,0,0,0.5)';
+            ctx.fillRect(W/2 - 100, H - 15, 200, 6);
+            ctx.fillStyle = '#ffd700';
+            ctx.fillRect(W/2 - 100, H - 15, 200 * progress, 6);
+        }
+
+        // Главный цикл
+        function gameLoop() {
+            if (!game.running) return;
+            updatePlayer();
+            updateEnemies();
+            updateBoss();
+            updateCoins();
+            updateParticles();
+            updateFloatingTexts();
+            checkGoal();
+            updateHud();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Управление состоянием
+        function startGame() {
+            document.getElementById('startOverlay').classList.add('hidden');
+            game.level = 1;
+            player.maxHp = 100;
+            player.hp = 100;
+            player.damage = 10;
+            player.speed = 5;
+            player.jumpPower = 12;
+            generateLevel(game.level);
+            game.running = true;
+            updateHud();
+            gameLoop();
+        }
+
+        function levelComplete() {
+            game.running = false;
+            if (game.level >= game.maxLevel) {
+                victory();
+                return;
+            }
+            showUpgradeScreen();
+        }
+
+        function showUpgradeScreen() {
+            const overlay = document.getElementById('upgradeOverlay');
+            const options = document.getElementById('upgradeOptions');
+            options.innerHTML = '';
+
+            const upgrades = [
+                { icon: '❤️', name: '+25 Макс. HP', desc: 'Увеличивает запас здоровья', apply: () => { player.maxHp += 25; player.hp = player.maxHp; } },
+                { icon: '⚔️', name: '+5 Урон', desc: 'Меч бьёт сильнее', apply: () => { player.damage += 5; } },
+                { icon: '🏃', name: '+1 Скорость', desc: 'Бегай быстрее', apply: () => { player.speed += 1; } },
+                { icon: '🦘', name: '+2 Прыжок', desc: 'Прыгай выше', apply: () => { player.jumpPower += 2; } },
+                { icon: '💚', name: 'Полное лечение', desc: 'Восстанавливает всё HP', apply: () => { player.hp = player.maxHp; } }
+            ];
+
+            // Выбираем 3 случайных
+            const shuffled = upgrades.sort(() => 0.5 - Math.random()).slice(0, 3);
+
+            for (const up of shuffled) {
+                const card = document.createElement('div');
+                card.className = 'upgrade-card';
+                card.innerHTML = `
+                    <div class="icon">${up.icon}</div>
+                    <div class="name">${up.name}</div>
+                    <div class="desc">${up.desc}</div>
+                `;
+                card.onclick = () => {
+                    up.apply();
+                    overlay.classList.add('hidden');
+                    game.level++;
+                    generateLevel(game.level);
+                    game.running = true;
+                    updateHud();
+                    gameLoop();
+                };
+                options.appendChild(card);
+            }
+
+            overlay.classList.remove('hidden');
+        }
+
+        function gameOver() {
+            game.running = false;
+            document.getElementById('gameOverText').textContent =
+                game.level === 10 ? 'Босс Зимы оказался слишком силён...' : 'Снежный воин пал в бою...';
+            document.getElementById('gameOverOverlay').classList.remove('hidden');
+        }
+
+        function victory() {
+            game.running = false;
+            document.getElementById('victoryOverlay').classList.remove('hidden');
+        }
+
+        function restartLevel() {
+            document.getElementById('gameOverOverlay').classList.add('hidden');
+            player.hp = player.maxHp;
+            generateLevel(game.level);
+            game.running = true;
+            updateHud();
+            gameLoop();
+        }
+
+        function restartGame() {
+            document.getElementById('gameOverOverlay').classList.add('hidden');
+            document.getElementById('victoryOverlay').classList.add('hidden');
+            document.getElementById('startOverlay').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
